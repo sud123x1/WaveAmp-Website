@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ember">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave Amp — Your music, amplified. A local-first player for Windows.</title>
+<meta name="description" content="Wave Amp is a fast, beautiful, local-first desktop music player for Windows. Parametric EQ, karaoke lyrics, a floating island mini-player, Auto Mixes, Subsonic streaming — in a 3 MB app with no cloud and no account.">
+<meta name="theme-color" content="#07070b">
+<link rel="canonical" href="https://waveamp.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wave Amp">
+<meta property="og:url" content="https://waveamp.com/">
+<meta property="og:title" content="Wave Amp — Your music, amplified.">
+<meta property="og:description" content="A local-first Windows music player with a studio EQ, karaoke lyrics, a floating island mini-player and zero cloud. 3 MB. No account. Offline forever.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wave Amp — Your music, amplified.">
+<meta name="twitter:description" content="The local-first Windows music player. Studio EQ, karaoke lyrics, island mini-player, Auto Mixes. 3 MB, no account, offline forever.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wave Amp",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "A local-first desktop music player for Windows with a parametric equalizer, karaoke lyrics, a floating island mini-player, Auto Mixes and Subsonic streaming.",
+  "url": "https://waveamp.com/",
+  "downloadUrl": "https://github.com/sud123x1/WaveAmp-Updates/releases/latest",
+  "softwareVersion": "1.0.4",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "3-day free trial" },
+  "author": { "@type": "Person", "name": "Sudeera" }
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ icon sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.2 0 2.2-6.5 4.6-6.5S9.2 18.5 11.6 18.5 14 12 16.4 12s2.2 3 4.6 3h1"/></symbol>
+  <symbol id="i-island" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5"/><circle cx="8" cy="12" r="2.1"/><path d="M13 12h5"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24"><path d="M5 20V9M5 5v1M12 20V13M12 9V4M19 20v-4M19 12V4"/><circle cx="5" cy="7" r="1.6"/><circle cx="12" cy="11" r="1.6"/><circle cx="19" cy="14" r="1.6"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 5.5v13M16.5 4.2l3 15.2"/></symbol>
+  <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M4 5h16M4 10h11M4 15h16M4 20h8"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l10-10h4"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  <symbol id="i-wrapped" viewBox="0 0 24 24"><path d="M4 20V10M9 20V4M14 20v-7M19 20V7"/></symbol>
+  <symbol id="i-stream" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9.5a3.75 3.75 0 0 1-.4 8.5"/><path d="M12 12v7M9.5 16.5 12 19l2.5-2.5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-2 1.2-2.4 2.6-2.4H19a2 2 0 0 0 2-2A9 9 0 0 0 12 3z"/><circle cx="8" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="9.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 18a4 4 0 0 1-.8-7.9M17 9.4a3.9 3.9 0 0 1 .5 7.8"/><path d="M6 12a6 6 0 0 1 .8-3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11M7.5 10.5 12 15l4.5-4.5M4 19h16"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .26.18.57.69.47A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5.4 10.4 4.4v7.1H3zM11.6 4.2 21 3v8.5h-9.4zM3 12.9h7.4v7.1L3 19zM11.6 12.9H21V21l-9.4-1.3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.5 9"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 5h4v14H7zM13 5h4v14h-4z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 5.5v13l9-6.5zM16 5h2.5v14H16z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18 5.5v13L9 12zM5.5 5H8v14H5.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.5 5.4 5.9.7-4.4 4 1.2 5.9-5.2-3-5.2 3 1.2-5.9-4.4-4 5.9-.7z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-7.5-9.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3C19.5 15.5 12 20 12 20z"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============ nav ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Wave Amp home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="12" fill="url(#bg)"/>
+        <path d="M6 21c3.2 0 3.2-8 6.4-8S15.6 29 18.8 29s3.2-8 6.4-8 3.2 5 6.4 5h2" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191922"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset=".6" stop-color="#ffb03a"/><stop offset="1" stop-color="#ff6a00"/></linearGradient>
+        </defs>
+      </svg>
+      <span class="brand-text">Wave<b>Amp</b></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#why">Why</a>
+      <a href="#island">Island</a>
+      <a href="#sound">Sound</a>
+      <a href="#library">Library</a>
+      <a href="#themes">Themes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="#download" data-magnetic>
+        <svg class="ico"><use href="#i-download"/></svg><span>Download</span>
+      </a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ hero ============ -->
+<section class="hero" id="top">
+  <canvas id="heroWaves" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-aurora" aria-hidden="true">
+    <span class="au au-1"></span><span class="au au-2"></span><span class="au au-3"></span>
+  </div>
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+
+  <div class="wrap hero-wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-reveal>
+        <span class="pulse-dot"></span> Windows 10 &amp; 11 <span class="sep">/</span> v<span data-version>1.0.4</span>
+      </div>
+      <h1 data-reveal>
+        Your music,<br><span class="grad">amplified.</span>
+      </h1>
+      <p class="hero-sub" data-reveal>
+        Wave Amp is a local-first desktop music player for people who <em>own</em> their music.
+        Studio-grade EQ, karaoke lyrics and a floating mini-player — in a 3&nbsp;MB app
+        with no cloud, no account and no ads.
+      </p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-primary btn-lg" href="#download" data-magnetic>
+          <svg class="ico"><use href="#i-windows"/></svg>
+          <span>Download for Windows</span>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#why" data-magnetic>
+          <span>Explore the player</span>
+          <svg class="ico"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+      <ul class="hero-facts" data-reveal>
+        <li><svg class="ico"><use href="#i-check"/></svg>3-day free trial</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>No account</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Offline forever</li>
+      </ul>
+    </div>
+
+    <div class="hero-art" data-reveal>
+      <div class="scene" id="scene">
+        <div class="app-window" id="appWindow">
+          <div class="aw-titlebar">
+            <div class="aw-dots"><i></i><i></i><i></i></div>
+            <span class="aw-title">Wave Amp</span>
+            <div class="aw-win"><span>—</span><span>▢</span><span>✕</span></div>
+          </div>
+          <div class="aw-body">
+            <aside class="aw-side">
+              <div class="aw-brand"><svg class="ico"><use href="#i-wave"/></svg><b>Wave Amp</b></div>
+              <div class="aw-nav">
+                <span class="on"><svg class="ico"><use href="#i-disc"/></svg>Now Playing</span>
+                <span><svg class="ico"><use href="#i-library"/></svg>Library</span>
+                <span><svg class="ico"><use href="#i-lyrics"/></svg>Playlists</span>
+                <span><svg class="ico"><use href="#i-mix"/></svg>Auto Mixes</span>
+                <span><svg class="ico"><use href="#i-eq"/></svg>Equalizer</span>
+                <span><svg class="ico"><use href="#i-wrapped"/></svg>Statistics</span>
+              </div>
+              <div class="aw-side-foot"><i class="status-dot"></i>2,481 songs</div>
+            </aside>
+            <div class="aw-main">
+              <div class="aw-stage">
+                <div class="aw-art" aria-hidden="true">
+                  <span class="aw-art-glow"></span>
+                  <span class="aw-art-disc"></span>
+                </div>
+                <div class="aw-viz" id="heroViz" aria-hidden="true"></div>
+              </div>
+              <div class="aw-track">
+                <h3>Neon Tide</h3>
+                <p>Sudeera <span>·</span> Night Drive</p>
+              </div>
+              <div class="aw-seek"><i style="width:37%"></i></div>
+              <div class="aw-times"><span>1:24</span><span>3:42</span></div>
+              <div class="aw-controls">
+                <button class="aw-ic" aria-hidden="true"><svg class="ico"><use href="#i-mix"/></svg></button>
+                <button class="aw-ic" aria-hidden="true"><svg class="ico"><use href="#i-prev"/></svg></button>
+                <button class="aw-play" id="heroPlay" aria-label="Play demo"><svg class="ico"><use href="#i-play"/></svg></button>
+                <button class="aw-ic" aria-hidden="true"><svg class="ico"><use href="#i-next"/></svg></button>
+                <button class="aw-ic" aria-hidden="true"><svg class="ico"><use href="#i-heart"/></svg></button>
+              </div>
+              <div class="aw-vol"><span>Vol</span><i><b style="width:72%"></b></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- floating island -->
+        <div class="island" id="islandHero" tabindex="0" role="button" aria-expanded="false" aria-label="Island mini-player demo">
+          <div class="island-pill">
+            <span class="island-art" aria-hidden="true"></span>
+            <span class="island-info"><b>Neon Tide</b><small>1:24 / 3:42</small></span>
+            <span class="island-btns">
+              <svg class="ico"><use href="#i-prev"/></svg>
+              <span class="island-play"><svg class="ico"><use href="#i-pause"/></svg></span>
+              <svg class="ico"><use href="#i-next"/></svg>
+            </span>
+          </div>
+          <div class="island-card">
+            <span class="island-art big" aria-hidden="true"></span>
+            <b>Neon Tide</b>
+            <small>Sudeera · Night Drive</small>
+            <div class="island-seek"><i style="width:37%"></i></div>
+            <div class="island-times"><span>1:24</span><span>3:42</span></div>
+            <div class="island-row">
+              <svg class="ico"><use href="#i-prev"/></svg>
+              <span class="island-play lg"><svg class="ico"><use href="#i-pause"/></svg></span>
+              <svg class="ico"><use href="#i-next"/></svg>
+            </div>
+            <span class="hint-chip">Click to collapse</span>
+          </div>
+        </div>
+
+        <div class="float-card eq-float" aria-hidden="true">
+          <div class="fc-head"><span>Studio EQ</span><i>ON</i></div>
+          <div class="eq-mini">
+            <span style="--h:34%"></span><span style="--h:62%"></span><span style="--h:88%"></span>
+            <span style="--h:54%"></span><span style="--h:76%"></span><span style="--h:42%"></span>
+            <span style="--h:66%"></span><span style="--h:30%"></span>
+          </div>
+          <div class="fc-foot">Parametric · 10 band</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#why" aria-label="Scroll down">
+    <span>Scroll</span><i></i>
+  </a>
+</section>
+
+<!-- ============ marquee ============ -->
+<section class="marquee-band" aria-hidden="true">
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Parametric EQ</span><i>✦</i><span>Karaoke lyrics</span><i>✦</i><span>Island mini-player</span><i>✦</i>
+      <span>Duplicate finder</span><i>✦</i><span>Auto Mixes</span><i>✦</i><span>Wrapped</span><i>✦</i>
+      <span>Subsonic streaming</span><i>✦</i><span>Theme studio</span><i>✦</i><span>Sleep timer</span><i>✦</i>
+      <span>Media keys</span><i>✦</i><span>Offline forever</span><i>✦</i>
+      <span>Parametric EQ</span><i>✦</i><span>Karaoke lyrics</span><i>✦</i><span>Island mini-player</span><i>✦</i>
+      <span>Duplicate finder</span><i>✦</i><span>Auto Mixes</span><i>✦</i><span>Wrapped</span><i>✦</i>
+      <span>Subsonic streaming</span><i>✦</i><span>Theme studio</span><i>✦</i><span>Sleep timer</span><i>✦</i>
+      <span>Media keys</span><i>✦</i><span>Offline forever</span><i>✦</i>
+    </div>
+  </div>
+</section>
+
+<!-- ============ why ============ -->
+<section class="section section-why" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-reveal><span>01</span> Why Wave Amp</div>
+      <h2 data-reveal>Small on disk.<br><span class="grad">Big on sound.</span></h2>
+      <p class="lead" data-reveal>
+        Most desktop players are a browser wrapped in a hundred megabytes of Chromium, or a cloud
+        service that rents your own music back to you. Wave Amp is neither.
+      </p>
+    </div>
+
+    <div class="why-grid">
+      <article class="glass-card tilt" data-reveal>
+        <div class="card-icon"><svg class="ico"><use href="#i-bolt"/></svg></div>
+        <h3>Three megabytes. Really.</h3>
+        <p>Built on Tauri 2 and the WebView2 runtime that already ships with Windows. The whole
+          installer fits in an email attachment, opens instantly, and idles at a fraction of the
+          RAM a Chromium-based player needs.</p>
+        <div class="card-chip"><svg class="ico"><use href="#i-cpu"/></svg>Native Rust host</div>
+      </article>
+
+      <article class="glass-card tilt" data-reveal style="--d:.08s">
+        <div class="card-icon"><svg class="ico"><use href="#i-shield"/></svg></div>
+        <h3>Your files never leave the house.</h3>
+        <p>No account, no upload, no telemetry. Wave Amp reads folders in place and streams
+          byte-ranges straight off your disk — a 10,000-track library doesn't get copied, scanned
+          online, or monetised.</p>
+        <div class="card-chip"><svg class="ico"><use href="#i-offline"/></svg>Works with Wi-Fi off</div>
+      </article>
+
+      <article class="glass-card tilt" data-reveal style="--d:.16s">
+        <div class="card-icon"><svg class="ico"><use href="#i-eq"/></svg></div>
+        <h3>Tuned by ears, not a template.</h3>
+        <p>A real Web Audio chain sits behind the pretty face: parametric EQ with add / remove
+          bands, crossfade, normalisation, pitch shift and a silence skipper — plus a Lite mode
+          for older machines.</p>
+        <div class="card-chip"><svg class="ico"><use href="#i-wave"/></svg>Web Audio engine</div>
+      </article>
+    </div>
+
+    <div class="stat-band" data-reveal>
+      <div class="stat"><b data-count="3.1" data-decimals="1">0</b><span>MB installer</span></div>
+      <div class="stat"><b data-count="8" data-suffix="+">0</b><span>audio formats</span></div>
+      <div class="stat"><b data-count="0">0</b><span>accounts needed</span></div>
+      <div class="stat"><b data-count="3">0</b><span>interface languages</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ island ============ -->
+<section class="section section-island" id="island">
+  <div class="wrap split">
+    <div class="split-copy">
+      <div class="kicker" data-reveal><span>02</span> Island mini-player</div>
+      <h2 data-reveal>The player that<br>never gets in the way.</h2>
+      <p class="lead" data-reveal>
+        Minimise Wave Amp and the window becomes a slim floating island: cover art, track name and
+        transport controls hovering above your work. Drag it anywhere — it snaps to the screen edge
+        and remembers where you left it.
+      </p>
+      <ul class="tick-list" data-reveal>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Click to unfold.</b> The full card expands in place, then folds back the moment you click another window.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Always on top.</b> Skip a track without ever touching the taskbar.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Media keys work closed.</b> Tray icon, close-to-tray and hardware keys keep playing.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Memory-aware.</b> Hiding the island releases its memory back to Windows.</span></li>
+      </ul>
+      <button class="btn btn-soft" id="islandTry" data-magnetic>
+        <span>Try the island</span><svg class="ico"><use href="#i-island"/></svg>
+      </button>
+    </div>
+
+    <div class="split-art island-stage" data-reveal>
+      <div class="desk">
+        <div class="desk-window">
+          <div class="desk-bar"><i></i><i></i><i></i></div>
+          <div class="desk-lines"><span style="width:62%"></span><span style="width:84%"></span><span style="width:48%"></span><span style="width:72%"></span></div>
+        </div>
+        <div class="desk-window small">
+          <div class="desk-bar"><i></i><i></i><i></i></div>
+          <div class="desk-lines"><span style="width:70%"></span><span style="width:40%"></span><span style="width:58%"></span></div>
+        </div>
+      </div>
+
+      <div class="island demo" id="islandDemo" tabindex="0" role="button" aria-expanded="false" aria-label="Island mini-player demo">
+        <div class="island-pill">
+          <span class="island-art" aria-hidden="true"></span>
+          <span class="island-info"><b>Neon Tide</b><small>Sudeera</small></span>
+          <span class="island-btns">
+            <svg class="ico"><use href="#i-prev"/></svg>
+            <span class="island-play"><svg class="ico"><use href="#i-play"/></svg></span>
+            <svg class="ico"><use href="#i-next"/></svg>
+          </span>
+        </div>
+        <div class="island-card">
+          <span class="island-art big" aria-hidden="true"></span>
+          <b>Neon Tide</b><small>Sudeera · Night Drive</small>
+          <div class="island-seek"><i style="width:37%"></i></div>
+          <div class="island-times"><span>1:24</span><span>3:42</span></div>
+          <div class="island-row">
+            <svg class="ico"><use href="#i-prev"/></svg>
+            <span class="island-play lg"><svg class="ico"><use href="#i-play"/></svg></span>
+            <svg class="ico"><use href="#i-next"/></svg>
+          </div>
+          <span class="hint-chip">Click to collapse</span>
+        </div>
+      </div>
+
+      <div class="mock-taskbar" aria-hidden="true">
+        <span class="tb-start"><svg class="ico"><use href="#i-windows"/></svg></span>
+        <span class="tb-app a1"></span>
+        <span class="tb-app a2"></span>
+        <span class="tb-app a3"></span>
+        <span class="tb-app a5"></span>
+        <span class="tb-clock">21:04</span>
+      </div>
+      <div class="stage-label">Live demo · click the pill</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ sound ============ -->
+<section class="section section-sound" id="sound">
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="kicker" data-reveal><span>03</span> The audio engine</div>
+      <h2 data-reveal>A studio in the<br><span class="grad">corner of your desk.</span></h2>
+      <p class="lead" data-reveal>
+        Play with the curve, watch it move, and hear it instantly. Everything is processed live in
+        Web Audio — not baked into a file, not uploaded anywhere.
+      </p>
+    </div>
+
+    <div class="eq-console" data-reveal>
+      <div class="eq-top">
+        <div class="eq-presets" id="eqPresets" role="group" aria-label="EQ presets">
+          <button class="chip" data-preset="flat">Flat</button>
+          <button class="chip on" data-preset="bass">Bass boost</button>
+          <button class="chip" data-preset="vocal">Vocal</button>
+          <button class="chip" data-preset="night">Night</button>
+          <button class="chip" data-preset="lofi">Lo-fi</button>
+        </div>
+        <span class="eq-badge"><i class="status-dot"></i>EQ active</span>
+      </div>
+
+      <div class="eq-body">
+        <div class="eq-sliders" id="eqSliders" aria-hidden="true"></div>
+        <div class="eq-graph">
+          <canvas id="eqCanvas" width="720" height="220" aria-hidden="true"></canvas>
+          <span class="eq-hz hz-1">32</span><span class="eq-hz hz-2">125</span><span class="eq-hz hz-3">500</span>
+          <span class="eq-hz hz-4">2k</span><span class="eq-hz hz-5">8k</span><span class="eq-hz hz-6">16k</span>
+        </div>
+      </div>
+
+      <div class="eq-legend">
+        <span>Parametric · add &amp; remove bands</span>
+        <span>Presets as JSON</span>
+        <span>Import / export</span>
+      </div>
+    </div>
+
+    <div class="feature-cols">
+      <div class="fcol" data-reveal>
+        <h4><svg class="ico"><use href="#i-eq"/></svg>Shape the sound</h4>
+        <ul class="mini-list">
+          <li>Parametric EQ with lockable bands</li>
+          <li>Presets, import &amp; export as JSON</li>
+          <li>+1.8 dB high-frequency lift</li>
+          <li>Volume normalisation</li>
+          <li>Pitch shift ±12 semitones</li>
+        </ul>
+      </div>
+      <div class="fcol" data-reveal style="--d:.06s">
+        <h4><svg class="ico"><use href="#i-wave"/></svg>See the sound</h4>
+        <ul class="mini-list">
+          <li>Real-time spectrum &amp; waveform</li>
+          <li>Tunable frame rate</li>
+          <li>Album-art coloured background</li>
+          <li>Immersive Now Playing mode</li>
+          <li>Lite mode for low-end PCs</li>
+        </ul>
+      </div>
+      <div class="fcol" data-reveal style="--d:.12s">
+        <h4><svg class="ico"><use href="#i-timer"/></svg>Flow, uninterrupted</h4>
+        <ul class="mini-list">
+          <li>Manual crossfade 0–12 s</li>
+          <li>Silence skipper</li>
+          <li>A–B loop &amp; sleep timer</li>
+          <li>Shuffle, repeat one / all</li>
+          <li>Keyboard shortcuts everywhere</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ library ============ -->
+<section class="section section-library" id="library">
+  <div class="wrap split reverse">
+    <div class="split-copy">
+      <div class="kicker" data-reveal><span>04</span> Library</div>
+      <h2 data-reveal>Point it at a folder.<br>That's the setup.</h2>
+      <p class="lead" data-reveal>
+        Add folders or individual files. Wave Amp reads tags and cover art straight from the
+        container, then keeps a local index that survives restarts. Your folder structure stays
+        exactly where it is.
+      </p>
+      <ul class="tick-list" data-reveal>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Eight formats, no conversion.</b> MP3, FLAC, WAV, OGG, M4A, AAC, OPUS and AIFF — lossless stays lossless.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Duplicate finder by fingerprint.</b> Matches audio, not filenames. Hides or recycles copies, never guesses wrong.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Fix tags in-app.</b> Cover art, lyrics, title, artist, album, year and genre — with Developer Mode for the editor.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Playlists that behave.</b> Create, rename, play, shuffle, queue, reorder — with a queue that shows what's next.</span></li>
+      </ul>
+      <div class="format-chips" data-reveal>
+        <span>MP3</span><span>FLAC</span><span>WAV</span><span>OGG</span><span>M4A</span><span>AAC</span><span>OPUS</span><span>AIFF</span>
+      </div>
+    </div>
+
+    <div class="split-art" data-reveal>
+      <div class="lib-window">
+        <div class="lib-head">
+          <div class="lib-search"><svg class="ico"><use href="#i-search"/></svg><span>Search title, artist, album…</span></div>
+          <span class="lib-pill">2,481 songs</span>
+        </div>
+        <div class="lib-tabs"><span class="on">All songs</span><span>Albums</span><span>Artists</span><span>Folders</span></div>
+        <div class="lib-list" id="libList">
+          <div class="lib-row"><span class="lib-art a1"></span><div><b>Neon Tide</b><small>Sudeera · Night Drive</small></div><em>3:42</em></div>
+          <div class="lib-row"><span class="lib-art a2"></span><div><b>Paper Moon</b><small>Ishara · Monsoon</small></div><em>4:06</em></div>
+          <div class="lib-row"><span class="lib-art a3"></span><div><b>Low Tide</b><small>The Reef · Salt</small></div><em>2:58</em></div>
+          <div class="lib-row"><span class="lib-art a4"></span><div><b>Amber Hours</b><small>Sudeera · Night Drive</small></div><em>3:21</em></div>
+          <div class="lib-row dim"><span class="lib-art a5"></span><div><b>Neon Tide <i class="dup">copy</i></b><small>Sudeera · Night Drive</small></div><em>3:42</em></div>
+        </div>
+        <div class="lib-foot">
+          <span><svg class="ico"><use href="#i-heart"/></svg>Duplicate scan found 1 copy</span>
+          <button class="mini-btn">Review</button>
+        </div>
+      </div>
+      <div class="float-card dup-card">
+        <div class="fc-head"><span><svg class="ico"><use href="#i-copy"/></svg> Same audio</span><i class="warn">3 copies</i></div>
+        <div class="dup-bars"><span style="width:96%"></span><span style="width:96%"></span><span style="width:96%"></span></div>
+        <div class="fc-foot">Fingerprint match · 96%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ lyrics ============ -->
+<section class="section section-lyrics" id="lyrics">
+  <div class="wrap split">
+    <div class="split-copy">
+      <div class="kicker" data-reveal><span>05</span> Lyrics</div>
+      <h2 data-reveal>Lyrics that keep up<br>with the song.</h2>
+      <p class="lead" data-reveal>
+        Drop a <code>.lrc</code> next to the track, or let Wave Amp fetch timed lyrics from LRCLIB.
+        Lines light up as the song plays, word by word, in a view you can actually read from the couch.
+      </p>
+      <ul class="tick-list" data-reveal>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Timed, not guessed.</b> Real LRC timestamps drive a karaoke highlight, not a scrolling wall of text.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Online fallback.</b> Missing lyrics? One tap searches LRCLIB by title, artist and duration.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Lyric cards.</b> Turn a favourite line into a shareable picture with the artwork baked in.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Yours to correct.</b> Edit or paste your own lyrics, stored alongside the track.</span></li>
+      </ul>
+    </div>
+
+    <div class="split-art" data-reveal>
+      <div class="lyrics-window">
+        <div class="lw-art">
+          <span class="lw-badge">NOW PLAYING</span>
+          <div class="lw-title"><b>Neon Tide</b><small>Sudeera · Night Drive</small></div>
+        </div>
+        <div class="lw-lines" id="karaoke">
+          <p data-t="0">City lights are melting slow</p>
+          <p data-t="1">and the night begins to glow</p>
+          <p data-t="2" class="active">Every wave that pulls me under</p>
+          <p data-t="3">makes me wonder where we go</p>
+          <p data-t="4">Hold the moment, let it run</p>
+        </div>
+        <div class="lw-foot">
+          <span class="lw-source"><svg class="ico"><use href="#i-lyrics"/></svg>LRCLIB · synced</span>
+          <span class="lw-export"><svg class="ico"><use href="#i-download"/></svg>Save lyric card</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ mixes + wrapped ============ -->
+<section class="section section-mixes" id="mixes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-reveal><span>06</span> Auto Mixes &amp; Wrapped</div>
+      <h2 data-reveal>Your listening,<br><span class="grad">turned into playlists.</span></h2>
+      <p class="lead" data-reveal>
+        Auto Mixes read your plays, skips, likes, ratings and recency, then rebuild themselves every
+        time you open the tab. No manual curation, no black box trained on strangers — just your own
+        listening, reflected back.
+      </p>
+    </div>
+
+    <div class="mix-layout">
+      <div class="mix-grid" data-reveal>
+        <article class="mix-card"><span class="mix-icon m1"><svg class="ico"><use href="#i-wave"/></svg></span><b>Daily Mix</b><p>Top songs, old favourites and a few you've never played. Fresh every day.</p></article>
+        <article class="mix-card"><span class="mix-icon m2"><svg class="ico"><use href="#i-star"/></svg></span><b>Most Popular</b><p>Your top songs right now — recent plays weigh most.</p></article>
+        <article class="mix-card"><span class="mix-icon m3"><svg class="ico"><use href="#i-bolt"/></svg></span><b>Trending Now</b><p>What you've had on repeat for the last 14 days.</p></article>
+        <article class="mix-card"><span class="mix-icon m4"><svg class="ico"><use href="#i-heart"/></svg></span><b>Chill</b><p>The calmest third of your library, favourites first.</p></article>
+        <article class="mix-card"><span class="mix-icon m5"><svg class="ico"><use href="#i-eq"/></svg></span><b>Energy</b><p>The loudest, busiest, fastest songs you own.</p></article>
+        <article class="mix-card"><span class="mix-icon m6"><svg class="ico"><use href="#i-timer"/></svg></span><b>Forgotten Favourites</b><p>Songs you loved — but haven't heard in 30 days.</p></article>
+        <article class="mix-card"><span class="mix-icon m7"><svg class="ico"><use href="#i-heart"/></svg></span><b>Loved</b><p>Everything liked or rated four stars and up.</p></article>
+        <article class="mix-card"><span class="mix-icon m8"><svg class="ico"><use href="#i-search"/></svg></span><b>Fresh Finds</b><p>Tracks you own but have never played, shuffled daily.</p></article>
+      </div>
+
+      <aside class="wrapped-card" data-reveal>
+        <div class="wr-top"><span>WAVE AMP</span><b>WRAPPED</b><span>2026</span></div>
+        <div class="wr-minutes"><b data-count="41280">0</b><small>minutes listened</small></div>
+        <div class="wr-bars">
+          <span style="--w:92%"><i>Neon Tide</i></span>
+          <span style="--w:78%"><i>Paper Moon</i></span>
+          <span style="--w:61%"><i>Low Tide</i></span>
+          <span style="--w:47%"><i>Amber Hours</i></span>
+          <span style="--w:33%"><i>Salt &amp; Static</i></span>
+        </div>
+        <div class="wr-foot">
+          <span><svg class="ico"><use href="#i-wrapped"/></svg>Top songs · artists · genres</span>
+          <span class="wr-save">Save as picture</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ stream ============ -->
+<section class="section section-stream" id="stream">
+  <div class="wrap stream-wrap">
+    <div class="stream-copy">
+      <div class="kicker" data-reveal><span>07</span> Self-hosted streaming</div>
+      <h2 data-reveal>Your server.<br>Your rules.</h2>
+      <p class="lead" data-reveal>
+        Already running Navidrome, Airsonic or any Subsonic-compatible server? Wave Amp speaks the
+        protocol natively. Browse by artist, album and playlist, star tracks, and stream with range
+        requests — while your password stays in the native host, never in the page.
+      </p>
+      <div class="server-chips" data-reveal>
+        <span>Subsonic</span><span>Navidrome</span><span>Airsonic</span><span>Gonic</span>
+      </div>
+      <div class="secure-note" data-reveal><svg class="ico"><use href="#i-shield"/></svg> Credentials never touch the web layer</div>
+    </div>
+
+    <div class="stream-art" data-reveal>
+      <div class="server-diagram">
+        <div class="node node-pc">
+          <svg class="ico"><use href="#i-windows"/></svg>
+          <b>Wave Amp</b><small>on your PC</small>
+        </div>
+        <div class="link">
+          <span class="pulse-line"></span>
+          <em>Encrypted <br>range stream</em>
+        </div>
+        <div class="node node-srv">
+          <svg class="ico"><use href="#i-stream"/></svg>
+          <b>Your server</b><small>Navidrome / Airsonic</small>
+        </div>
+      </div>
+      <div class="stream-tracks">
+        <div><span class="dot d1"></span>Artists <em>142</em></div>
+        <div><span class="dot d2"></span>Albums <em>1,204</em></div>
+        <div><span class="dot d3"></span>Playlists <em>38</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ themes ============ -->
+<section class="section section-themes" id="themes">
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="kicker" data-reveal><span>08</span> Make it yours</div>
+      <h2 data-reveal>Dress it up.<br><span class="grad">Or tear it down.</span></h2>
+      <p class="lead" data-reveal>
+        Five built-in themes, a live theme studio, accent colours, corner radius, list spacing and
+        text size. Build a skin, export it as a <code>.wavskin.json</code>, share it. The interface
+        speaks English, <span lang="si">සිංහල</span> and <span lang="ta">தமிழ்</span>.
+      </p>
+    </div>
+
+    <div class="theme-studio" data-reveal>
+      <div class="ts-controls">
+        <span class="ts-label">Theme</span>
+        <div class="theme-chips" id="themeChips" role="group" aria-label="Theme">
+          <button class="theme-chip on" data-theme="ember"><i style="--c:#ff6a00"></i>Ember</button>
+          <button class="theme-chip" data-theme="midnight"><i style="--c:#4f9dff"></i>Midnight</button>
+          <button class="theme-chip" data-theme="sakura"><i style="--c:#ff6f9c"></i>Sakura</button>
+          <button class="theme-chip" data-theme="terminal"><i style="--c:#33ff99"></i>Terminal</button>
+          <button class="theme-chip" data-theme="winamp"><i style="--c:#00ff41"></i>Winamp</button>
+        </div>
+
+        <label class="ts-row"><span>Corner radius</span><input id="radiusRange" type="range" min="2" max="26" value="14"></label>
+        <label class="ts-row"><span>List spacing</span><input id="spaceRange" type="range" min="4" max="18" value="10"></label>
+        <label class="ts-row"><span>Text size</span><input id="textRange" type="range" min="12" max="18" value="14"></label>
+
+        <div class="ts-lang">
+          <svg class="ico"><use href="#i-globe"/></svg>
+          <span>English</span><span class="on" lang="si">සිංහල</span><span lang="ta">தமிழ்</span>
+        </div>
+        <p class="ts-note">Live preview · every value is a real setting in the app.</p>
+      </div>
+
+      <div class="ts-preview" id="tsPreview">
+        <div class="ts-window">
+          <div class="ts-bar"><i></i><i></i><i></i><span>Wave Amp</span></div>
+          <div class="ts-body">
+            <aside class="ts-side">
+              <b><svg class="ico"><use href="#i-wave"/></svg>Wave Amp</b>
+              <span class="on">Now Playing</span><span>Library</span><span>Playlists</span><span>Settings</span>
+            </aside>
+            <div class="ts-main">
+              <div class="ts-art"></div>
+              <div class="ts-meta"><b>Neon Tide</b><small>Sudeera · Night Drive</small></div>
+              <div class="ts-seek"><i></i></div>
+              <div class="ts-btns"><span>⇄</span><span>⏮</span><b>▶</b><span>⏭</span><span>↻</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ts-badge">Theme studio · 5 built-in + custom</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ features grid ============ -->
+<section class="section section-features" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-reveal><span>09</span> Everything else</div>
+      <h2 data-reveal>Twenty-four reasons<br>to close your browser tab.</h2>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-library"/></svg><b>Folder library</b><p>Scan folders, add files, refresh for new music.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-disc"/></svg><b>8+ formats</b><p>MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, AIFF.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-eq"/></svg><b>Parametric EQ</b><p>Lock bands, add or remove, save presets.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-wave"/></svg><b>Visualizer</b><p>Spectrum and waveform with FPS control.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-island"/></svg><b>Island mini-player</b><p>Floating, draggable, always on top.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-keyboard"/></svg><b>Tray &amp; media keys</b><p>Close to tray, hardware keys keep working.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-lyrics"/></svg><b>Karaoke lyrics</b><p>LRC files plus LRCLIB lookup.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-download"/></svg><b>Lyric cards</b><p>Export a line as a picture with artwork.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-mix"/></svg><b>Auto Mixes</b><p>Eight playlists built from your listening.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-wrapped"/></svg><b>Wrapped</b><p>Your year in listening, exportable.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-copy"/></svg><b>Duplicate finder</b><p>Audio fingerprint, not filenames.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-tag"/></svg><b>Tag editor</b><p>Fix art, lyrics, titles and genres.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-stream"/></svg><b>Subsonic</b><p>Navidrome, Airsonic and friends.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-palette"/></svg><b>Theme studio</b><p>Skins, accents, radius, density.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-globe"/></svg><b>Three languages</b><p>English, Sinhala and Tamil.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-timer"/></svg><b>Sleep timer</b><p>Fade out and stop when you drift off.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-bolt"/></svg><b>Immersive mode</b><p>Full-screen art and blurred backdrop.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-update"/></svg><b>Auto updates</b><p>Signed releases straight from GitHub.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-shield"/></svg><b>Backup &amp; restore</b><p>Export every setting as one file.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-cpu"/></svg><b>Lite mode</b><p>Fewer effects, slower background work.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-offline"/></svg><b>Offline forever</b><p>No account, no cloud, no ads.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-mix"/></svg><b>Queue control</b><p>See what's next, reorder and remove.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-star"/></svg><b>Listening stats</b><p>Daily, weekly, monthly and all-time charts.</p></article>
+      <article class="feat" data-reveal><svg class="ico"><use href="#i-heart"/></svg><b>Made with care</b><p>By one developer, for people who listen.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ download ============ -->
+<section class="section section-download" id="download">
+  <div class="wrap">
+    <div class="download-panel" data-reveal>
+      <div class="dl-glow" aria-hidden="true"></div>
+      <div class="dl-copy">
+        <div class="kicker light"><span>10</span> Download</div>
+        <h2>Hear the difference<br>in about <span class="grad">20 seconds.</span></h2>
+        <p>Install it, point it at your music folder, press play. Windows 10 and 11, 64-bit.
+          No account, no wizard, no cloud.</p>
+
+        <div class="dl-actions">
+          <a class="btn btn-primary btn-xl" id="downloadBtn" href="https://github.com/sud123x1/WaveAmp-Updates/releases/latest" data-magnetic>
+            <svg class="ico"><use href="#i-download"/></svg>
+            <span>
+              <b>Download for Windows</b>
+              <small id="downloadMeta">v1.0.4 · 64-bit · ~3 MB</small>
+            </span>
+          </a>
+          <a class="btn btn-ghost btn-xl" href="https://github.com/sud123x1/WaveAmp-Updates/releases" target="_blank" rel="noopener">
+            <span>Changelog &amp; releases</span>
+            <svg class="ico"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+
+        <ul class="dl-facts">
+          <li><svg class="ico"><use href="#i-check"/></svg>Starts a 3-day free trial</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Installs per-user</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Uninstall always available</li>
+        </ul>
+      </div>
+
+      <div class="dl-side">
+        <div class="dl-steps">
+          <div class="step"><span>01</span><div><b>Download</b><p>The signed installer, about 3 MB.</p></div></div>
+          <div class="step"><span>02</span><div><b>Install</b><p>WebView2 is fetched automatically if it's missing.</p></div></div>
+          <div class="step"><span>03</span><div><b>Add your folder</b><p>Library → + Folder. That's it.</p></div></div>
+        </div>
+        <div class="dl-os">
+          <svg class="ico"><use href="#i-windows"/></svg>
+          <div><b>Windows 10 / 11</b><small>x64 · WebView2 · Tauri 2</small></div>
+          <span class="dl-live"><i class="status-dot"></i>Available now</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ faq ============ -->
+<section class="section section-faq" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="faq-head">
+      <div class="kicker" data-reveal><span>11</span> Questions</div>
+      <h2 data-reveal>Good to know.</h2>
+      <p class="lead" data-reveal>Still curious? The changelog is public and every update is signed.</p>
+    </div>
+
+    <div class="faq" id="faqList">
+      <details data-reveal open>
+        <summary>Is Wave Amp free?<svg class="ico"><use href="#i-chevron"/></svg></summary>
+        <div class="faq-body"><p>Wave Amp is paid software with a 3-day free trial that starts on first launch. After the trial, the app locks until it's unlocked with a licence key. Your library and settings are never touched by the trial.</p></div>
+      </details>
+      <details data-reveal>
+        <summary>Does it upload my music anywhere?<svg class="ico"><use href="#i-chevron"/></svg></summary>
+        <div class="faq-body"><p>No. Folders are read in place and streamed from your disk to the player. The only network features are optional: LRCLIB lyric lookups, your own Subsonic server, and the update check against GitHub.</p></div>
+      </details>
+      <details data-reveal>
+        <summary>Which Windows versions work?<svg class="ico"><use href="#i-chevron"/></svg></summary>
+        <div class="faq-body"><p>Windows 10 and 11, 64-bit. Wave Amp uses the WebView2 runtime; if it isn't installed, the installer downloads the small bootstrapper for you. There's no Mac or Linux build yet.</p></div>
+      </details>
+      <details data-reveal>
+        <summary>Can I keep my library where it is?<svg class="ico"><use href="#i-chevron"/></svg></summary>
+        <div class="faq-body"><p>Yes — that's the point. Add as many folders as you like; Wave Amp indexes them locally and never moves, renames or re-encodes your files. Hidden copies and tag edits are stored by the app.</p></div>
+      </details>
+      <details data-reveal>
+        <summary>What about my old Wave Amp data?<svg class="ico"><use href="#i-chevron"/></svg></summary>
+        <div class="faq-body"><p>Settings from the older build are picked up on first start, and you can export or import every setting as a JSON backup from Settings → Backup / Restore.</p></div>
+      </details>
+      <details data-reveal>
+        <summary>How do updates work?<svg class="ico"><use href="#i-chevron"/></svg></summary>
+        <div class="faq-body"><p>Signed updates come from a public GitHub release feed and install passively — no reinstall, no losing your place. You can check manually from Settings → Updates.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ footer ============ -->
+<footer class="footer">
+  <div class="wrap footer-wrap">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="12" fill="url(#bg2)"/>
+          <path d="M6 21c3.2 0 3.2-8 6.4-8S15.6 29 18.8 29s3.2-8 6.4-8 3.2 5 6.4 5h2" fill="none" stroke="url(#lg2)" stroke-width="2.6" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191922"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
+            <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset="1" stop-color="#ffb03a"/></linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-text">Wave<b>Amp</b></span>
+      </a>
+      <p>Your music, amplified. A local-first desktop player for Windows.</p>
+      <div class="footer-social">
+        <a href="https://github.com/sud123x1" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico"><use href="#i-github"/></svg></a>
+        <a href="https://github.com/sud123x1/WaveAmp-Updates/releases" target="_blank" rel="noopener" aria-label="Releases"><svg class="ico"><use href="#i-download"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <b>Product</b>
+      <a href="#island">Island mini-player</a>
+      <a href="#sound">Audio engine</a>
+      <a href="#library">Library</a>
+      <a href="#themes">Themes</a>
+      <a href="#download">Download</a>
+    </div>
+
+    <div class="footer-col">
+      <b>More</b>
+      <a href="https://github.com/sud123x1/WaveAmp-Updates/releases" target="_blank" rel="noopener">Changelog</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/sud123x1" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hello@waveamp.com">hello@waveamp.com</a>
+    </div>
+
+    <div class="footer-col footer-note">
+      <b>Made in Sri Lanka</b>
+      <p>Built by Sudeera with Tauri, Rust and an unreasonable amount of attention to the little things.</p>
+      <span class="footer-version">v<span data-version>1.0.4</span> · Windows x64</span>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> Wave Amp. All rights reserved.</span>
+    <span class="demo-note">Product mock-ups are illustrative; features reflect the real app.</span>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
