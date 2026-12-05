@@ -14,6 +14,7 @@ website/
 └─ assets/
    ├─ style.css
    ├─ app.js
+   ├─ og.jpg            # social preview card (1200×630)
    └─ favicon.svg
 ```
 
