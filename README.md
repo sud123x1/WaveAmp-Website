@@ -32,29 +32,27 @@ python -m http.server 8080
 
 ## Deploy to GitHub Pages
 
-1. Create a **public** repo, e.g. `WaveAmp-Website`, on github.com/sud123x1.
-2. Push the **contents of this folder** (not the parent) to `main`:
+The site lives in **github.com/sud123x1/WaveAmp-Website** (public) and Pages already
+builds from `main` / repository root.
 
-   ```powershell
-   cd D:\waveamp-tauri\website
-   git init
-   git add .
-   git commit -m "Wave Amp website"
-   git branch -M main
-   git remote add origin https://github.com/sud123x1/WaveAmp-Website.git
-   git push -u origin main
-   ```
+To publish changes:
 
-3. Repo → **Settings → Pages**:
-   - Source: **Deploy from a branch**
-   - Branch: **main** / **/(root)** → Save
-4. Wait for the first deploy, then set **Custom domain** to `waveamp.com` and Save.
-   The `CNAME` file already contains the domain, so this box should fill in by itself.
-5. After the certificate is issued (minutes to a few hours), tick **Enforce HTTPS**.
+```powershell
+cd D:\waveamp-tauri\website
+git add .
+git commit -m "Update site"
+git push
+```
+
+To recreate the setup from scratch: create a public repo, push this folder's contents
+to `main`, then open **Settings → Pages** and choose **Deploy from a branch → main → / (root)**.
+The `CNAME` file sets the custom domain automatically.
 
 ## DNS at your domain registrar
 
-For the apex domain `waveamp.com`:
+`waveamp.com` is registered at **Domeneshop** (nameservers `ns1/ns2/ns3.hyp.net`).
+Right now it points at a parking page (`185.134.245.113`). Log in to Domeneshop → DNS
+and replace the old records for `@` and `www` with these:
 
 | Type | Name | Value |
 |---|---|---|
@@ -68,8 +66,18 @@ For the apex domain `waveamp.com`:
 | AAAA | @ | 2606:50c0:8003::153 |
 | CNAME | www | sud123x1.github.io |
 
-Remove any old A/CNAME records for `@` or `www` first. DNS can take up to 24 hours,
-usually much less.
+Delete any old A/AAAA/CNAME records for `@` or `www` first (especially the parking
+A record). DNS usually updates within an hour, but can take up to 24 hours.
+
+Check propagation from PowerShell:
+
+```powershell
+Resolve-DnsName waveamp.com -Type A
+Resolve-DnsName www.waveamp.com -Type CNAME
+```
+
+Once DNS resolves to GitHub, the Pages certificate is issued automatically (minutes to
+a few hours). Then tick **Enforce HTTPS** in Settings → Pages.
 
 ## What updates itself
 
