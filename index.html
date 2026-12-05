@@ -82,6 +82,16 @@
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-7.5-9.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3C19.5 15.5 12 20 12 20z"/></symbol>
   <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="i-np" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5.5L19 3.5V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h8"/><path d="m16.5 14.5 4.5 3-4.5 3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-playlist" viewBox="0 0 24 24"><path d="M4 6h13M4 11h13M4 16h7"/><path d="M17 13.5v7l5.5-3.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20V9"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/><path d="M7 7.2h.01M7 16.8h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4.5L17 17h4M3 17h4.5l2.6-2.9M14.4 9.9 17 7h4"/><path d="m18.5 4.5 2.5 2.5-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
@@ -164,45 +174,71 @@
       <div class="scene" id="scene">
         <div class="app-window" id="appWindow">
           <div class="aw-titlebar">
-            <div class="aw-dots"><i></i><i></i><i></i></div>
+            <span class="aw-menu"><svg class="ico"><use href="#i-dots"/></svg></span>
             <span class="aw-title">Wave Amp</span>
-            <div class="aw-win"><span>—</span><span>▢</span><span>✕</span></div>
+            <span class="aw-win"><span>—</span><span>▢</span><span>✕</span></span>
           </div>
           <div class="aw-body">
             <aside class="aw-side">
-              <div class="aw-brand"><svg class="ico"><use href="#i-wave"/></svg><b>Wave Amp</b></div>
-              <div class="aw-nav">
-                <span class="on"><svg class="ico"><use href="#i-disc"/></svg>Now Playing</span>
-                <span><svg class="ico"><use href="#i-library"/></svg>Library</span>
-                <span><svg class="ico"><use href="#i-lyrics"/></svg>Playlists</span>
-                <span><svg class="ico"><use href="#i-mix"/></svg>Auto Mixes</span>
-                <span><svg class="ico"><use href="#i-eq"/></svg>Equalizer</span>
-                <span><svg class="ico"><use href="#i-wrapped"/></svg>Statistics</span>
+              <div class="aw-brand">
+                <span class="aw-logo"><svg class="ico" viewBox="0 0 24 24"><use href="#i-np"/></svg></span>
+                <b>Wave Amp</b>
               </div>
-              <div class="aw-side-foot"><i class="status-dot"></i>2,481 songs</div>
+              <div class="aw-menu-head">MENU</div>
+              <nav class="aw-nav" aria-hidden="true">
+                <span class="on"><svg class="ico"><use href="#i-np"/></svg>Now Playing</span>
+                <span><svg class="ico"><use href="#i-note"/></svg>Library</span>
+                <span><svg class="ico"><use href="#i-queue"/></svg>Queue</span>
+                <span><svg class="ico"><use href="#i-playlist"/></svg>Playlists</span>
+                <span><svg class="ico"><use href="#i-eq"/></svg>Equalizer</span>
+                <span><svg class="ico"><use href="#i-copy"/></svg>Duplicates</span>
+                <span><svg class="ico"><use href="#i-stats"/></svg>Statistics</span>
+                <span><svg class="ico"><use href="#i-star"/></svg>Wrapped</span>
+                <span><svg class="ico"><use href="#i-mix"/></svg>Auto Mixes</span>
+                <span><svg class="ico"><use href="#i-server"/></svg>Server</span>
+                <span><svg class="ico"><use href="#i-gear"/></svg>Settings</span>
+              </nav>
+              <div class="aw-side-foot">
+                <span class="aw-status">2,481 songs</span>
+                <div class="aw-about">
+                  <div>App: <b>Wave Amp</b></div>
+                  <div>Version: <b class="acc">v<span data-version>1.0.4</span></b></div>
+                  <div>Creator: <b class="acc">Sudeera</b></div>
+                </div>
+              </div>
             </aside>
             <div class="aw-main">
-              <div class="aw-stage">
-                <div class="aw-art" aria-hidden="true">
-                  <span class="aw-art-glow"></span>
-                  <span class="aw-art-disc"></span>
+              <div class="aw-np">
+                <div class="aw-stage-col">
+                  <div class="aw-stage">
+                    <span class="aw-art-glow"></span>
+                    <span class="aw-art-disc"></span>
+                    <div class="aw-viz" id="heroViz" aria-hidden="true"></div>
+                    <span class="aw-change">📷 Change Art</span>
+                  </div>
+                  <div class="aw-seg" aria-hidden="true"><span class="on">Art</span><span>Visual</span><span>Lyrics</span><span>Info</span></div>
                 </div>
-                <div class="aw-viz" id="heroViz" aria-hidden="true"></div>
+                <div class="aw-info">
+                  <h3>Neon Tide</h3>
+                  <p>Sudeera · Night Drive</p>
+                  <div class="aw-seek"><i style="width:37%"></i></div>
+                  <div class="aw-times"><span>1:24</span><span>3:42</span></div>
+                  <div class="aw-shuffle">Shuffle off</div>
+                  <div class="aw-abrow"><span class="aw-pill">A-B loop</span></div>
+                  <div class="aw-controls">
+                    <button class="aw-b" aria-hidden="true" tabindex="-1"><svg class="ico"><use href="#i-shuffle"/></svg></button>
+                    <button class="aw-b" aria-hidden="true" tabindex="-1"><svg class="ico"><use href="#i-prev"/></svg></button>
+                    <button class="aw-b big" id="heroPlay" aria-label="Play demo"><svg class="ico"><use href="#i-play"/></svg></button>
+                    <button class="aw-b" aria-hidden="true" tabindex="-1"><svg class="ico"><use href="#i-next"/></svg></button>
+                    <button class="aw-b" aria-hidden="true" tabindex="-1"><svg class="ico"><use href="#i-repeat"/></svg></button>
+                  </div>
+                  <div class="aw-vol">
+                    <span>Vol</span>
+                    <i><b style="width:72%"></b></i>
+                    <span class="aw-pill"><svg class="ico"><use href="#i-timer"/></svg>Timer</span>
+                  </div>
+                </div>
               </div>
-              <div class="aw-track">
-                <h3>Neon Tide</h3>
-                <p>Sudeera <span>·</span> Night Drive</p>
-              </div>
-              <div class="aw-seek"><i style="width:37%"></i></div>
-              <div class="aw-times"><span>1:24</span><span>3:42</span></div>
-              <div class="aw-controls">
-                <button class="aw-ic" aria-hidden="true"><svg class="ico"><use href="#i-mix"/></svg></button>
-                <button class="aw-ic" aria-hidden="true"><svg class="ico"><use href="#i-prev"/></svg></button>
-                <button class="aw-play" id="heroPlay" aria-label="Play demo"><svg class="ico"><use href="#i-play"/></svg></button>
-                <button class="aw-ic" aria-hidden="true"><svg class="ico"><use href="#i-next"/></svg></button>
-                <button class="aw-ic" aria-hidden="true"><svg class="ico"><use href="#i-heart"/></svg></button>
-              </div>
-              <div class="aw-vol"><span>Vol</span><i><b style="width:72%"></b></i></div>
             </div>
           </div>
         </div>
@@ -487,11 +523,14 @@
 
     <div class="split-art" data-reveal>
       <div class="lib-window">
-        <div class="lib-head">
-          <div class="lib-search"><svg class="ico"><use href="#i-search"/></svg><span>Search title, artist, album…</span></div>
-          <span class="lib-pill">2,481 songs</span>
+        <div class="lib-toolbar">
+          <span class="lib-pill on">+ Folder</span>
+          <span class="lib-pill">+ Files</span>
+          <span class="lib-pill">🔄 Refresh</span>
+          <span class="lib-count">2,481 songs</span>
         </div>
-        <div class="lib-tabs"><span class="on">All songs</span><span>Albums</span><span>Artists</span><span>Folders</span></div>
+        <div class="lib-search"><svg class="ico"><use href="#i-search"/></svg><span>Search title, artist, album…</span></div>
+        <div class="lib-chips"><span class="on">All songs</span><span>Albums</span><span>Artists</span><span>Folders</span></div>
         <div class="lib-list" id="libList">
           <div class="lib-row"><span class="lib-art a1"></span><div><b>Neon Tide</b><small>Sudeera · Night Drive</small></div><em>3:42</em></div>
           <div class="lib-row"><span class="lib-art a2"></span><div><b>Paper Moon</b><small>Ishara · Monsoon</small></div><em>4:06</em></div>
